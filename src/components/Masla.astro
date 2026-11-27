@@ -1,0 +1,141 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { asset } from "../lib/asset";
+import { FUTURE_NOTE, oilTypes, oilMakers, oilBrands, motul, primaryPhone, mailOil } from "../data/site";
+const step = 40;
+---
+<section id="masla" class="masla on-oil" aria-labelledby="masla-title" data-rec="R-002,SEO-R003">
+  <div class="masla__seam" aria-hidden="true"></div>
+  <div class="container masla__in">
+    <h2 class="h2 masla__title" id="masla-title">Від Motul до оригінального масла вашої марки</h2>
+
+    <div class="masla__grid">
+      <ul class="masla__types" aria-label="Типи масел">
+        {oilTypes.map((t, i) => (
+          <li data-reveal="rise" style={`--reveal-delay:${i * step}ms`}>
+            <FutureLink note={FUTURE_NOTE} class="masla__type">{t}</FutureLink>
+          </li>
+        ))}
+      </ul>
+
+      <div class="masla__makers">
+        <div class="masla__group" data-reveal="rise" style={`--reveal-delay:${2 * step}ms`}>
+          <h3 class="h3">Від автовиробників</h3>
+          <ul class="masla__names">
+            {oilMakers.map((m) => <li><FutureLink note={FUTURE_NOTE}>{m}</FutureLink></li>)}
+          </ul>
+        </div>
+        <div class="masla__group" data-reveal="rise" style={`--reveal-delay:${4 * step}ms`}>
+          <h3 class="h3">Незалежні бренди</h3>
+          <ul class="masla__names">
+            {oilBrands.map((m) => <li><FutureLink note={FUTURE_NOTE}>{m}</FutureLink></li>)}
+          </ul>
+        </div>
+        <p class="masla__fit">Підберемо масло за VIN або допуском виробника.</p>
+        <div class="masla__actions">
+          <a class="btn btn--honey" href={primaryPhone.href}><Icon name="phone" />Підібрати масло</a>
+          <a class="btn btn--line" href={mailOil}><Icon name="mail" />Написати</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="motul">
+      <div class="motul__head">
+        <h3 class="h3">Motul для авто, мото й човнів</h3>
+        <FutureLink note={FUTURE_NOTE} class="motul__all">Каталог Motul</FutureLink>
+      </div>
+      <ul class="motul__list">
+        {motul.map((m) => (
+          <li>
+            <figure class="motul__item">
+              <div class="motul__well">
+                <picture>
+                  <source type="image/webp" srcset={`${asset(`img/${m.img}-240.webp`)} 240w, ${asset(`img/${m.img}-480.webp`)} 480w`} sizes="(min-width: 768px) 200px, 40vw" />
+                  <img src={asset(`img/${m.img}-480.jpg`)} alt={`Каністра ${m.name}`} width="200" height="200" loading="lazy" decoding="async" />
+                </picture>
+              </div>
+              <figcaption>
+                <span class="motul__use">{m.use}</span>
+                <span class="motul__name">{m.name}</span>
+              </figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .masla { position: relative; padding-block: var(--block) var(--block); overflow: clip; }
+  .masla__seam {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: var(--s-6);
+    background: var(--color-bg);
+    clip-path: polygon(0 0, 100% 0, 0 100%);
+  }
+  .masla__in { position: relative; display: grid; gap: var(--s-7); }
+  .masla__title { color: var(--color-on-oil); }
+
+  .masla__grid { display: grid; gap: var(--s-7); }
+  .masla__types { border-top: 1px solid var(--color-oil-2); }
+  .masla__types li { border-bottom: 1px solid var(--color-oil-2); }
+  .masla__types :global(.masla__type) {
+    display: flex;
+    min-height: 64px;
+    align-items: center;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-variation-settings: var(--upright-axes);
+    font-size: var(--fs-h3);
+    line-height: 1.1;
+    text-decoration: none;
+    transition: color var(--dur-fast) var(--ease-out), transform var(--dur-ui) var(--ease-out);
+  }
+  .masla__types :global(.masla__type:hover) { color: var(--color-honey); transform: translateX(6px); }
+  .masla__types :global(.future-link__note) { left: auto; right: 0; top: 50%; transform: translate(0, -50%); }
+  .masla__types :global(.masla__type:hover .future-link__note),
+  .masla__types :global(.masla__type:focus-visible .future-link__note) { transform: translate(0, -50%); }
+
+  .masla__makers { display: grid; gap: var(--s-6); align-content: start; }
+  .masla__group { display: grid; gap: var(--s-4); }
+  .masla__group .h3 { color: var(--color-honey); }
+  .masla__names { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); font-size: var(--fs-lead); line-height: 1.4; }
+  .masla__names :global(.future-link) { min-height: 36px; }
+  .masla__fit { color: var(--color-on-oil-muted); max-width: 40ch; }
+  .masla__actions { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: calc(-1 * var(--s-4)); }
+
+  .motul { display: grid; gap: var(--s-5); padding-top: var(--s-6); border-top: 1px solid var(--color-oil-2); }
+  .motul__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s-3) var(--s-5); }
+  .motul__head :global(.motul__all) { font-size: var(--fs-small); min-height: 32px; }
+  .motul__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+  .motul__item { display: grid; gap: var(--s-3); margin: 0; }
+  .motul__well { background: var(--color-bg-2); padding: var(--s-3); }
+  .motul__well img { width: 100%; max-width: 200px; height: auto; aspect-ratio: 1; margin-inline: auto; mix-blend-mode: multiply; }
+  .motul__item figcaption { display: grid; gap: 2px; font-size: var(--fs-small); line-height: 1.35; }
+  .motul__use { color: var(--color-honey); font-weight: 800; }
+  .motul__name { color: var(--color-on-oil); }
+
+  /* reveal: rows rise 12 px, cascade ≤ 500 ms; phones fade only */
+  .masla { --reveal-shift: 0px; }
+  .masla [data-reveal="rise"] { transition-duration: var(--dur-reveal); }
+
+  @media (min-width: 768px) {
+    .masla { --reveal-shift: 12px; }
+    .masla__seam { height: var(--s-7); }
+  }
+  @media (min-width: 1024px) {
+    .masla__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
+    .masla__types { grid-column: 1 / span 5; }
+    .masla__makers { grid-column: 7 / span 6; }
+    .motul__list { grid-template-columns: repeat(3, minmax(0, 220px)); }
+    .motul { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: start; }
+    .motul__head { grid-column: 1 / span 5; flex-direction: column; align-items: flex-start; }
+    .motul__list { grid-column: 7 / span 6; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .masla__types :global(.masla__type:hover) { transform: none; }
+  }
+</style>

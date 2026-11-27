@@ -1,0 +1,103 @@
+/* Hallmark · shape: split counter (steel left, oil right, italic seam) · genre: editorial · theme: custom · job: buy+visit · idea: "метал і масло з одного прилавка: сталь деталей і поле масла, шов під нахилом курсиву логотипа" · vibe: "сталь, моторне масло, червоний курсив, точний прилавок"
+ * paper: #EEEDE9 · accent: #C41E2C · display: Commissioner (slnt -10, FLAR 60, 800) · body: Commissioner 400 · outlier: Martian Mono (коди й телефони) · hero: дві панелі за похилим швом — ліворуч H1 і поле VIN з дзвінком, праворуч масляна панель типів масел · nav: sticky steel bar, logo, 6 anchors, two phone numbers, no button · footer: oil field, three unequal columns · imagery: client logo + Motul bottles from client catalogue · signature: індекс марок з позначкою оригінального масла
+ * axes: light/grotesk-heavy/chromatic-red · posture: committed · italic display system declared (38ii) · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: imagery (client photos are small 500px cut-outs), kept them at native size in light wells and let type and the two surfaces carry the page */
+/* Hallmark · waive 39b · inputs and buttons stand 56 px (52 on phones) · design/concept.md fixes the VIN field and its two buttons at 56 px as the page's one tool; the larger target is the point of the first screen */
+/* Hallmark · answer F4 · three fills, one per surface: red on steel, honey on oil (red is not legible there, concept §5), light on the single red band · each screen shows one filled button */
+/* Client design tokens from design/concept.md (veon-concept). One token system; components use only these variables. */
+@font-face {
+  font-family: "Commissioner";
+  font-style: oblique 0deg 12deg;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../assets/fonts/commissioner-cyrillic.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Commissioner";
+  font-style: oblique 0deg 12deg;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../assets/fonts/commissioner-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Martian Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../assets/fonts/martian-mono-cyrillic-500.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Martian Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../assets/fonts/martian-mono-latin-500.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  /* steel: parts, selection, delivery, contacts */
+  --color-bg: #EEEDE9;
+  --color-bg-2: #E3E1DC;
+  --color-surface: #FAF9F6;
+  --color-text: #1A1714;
+  --color-muted: #5B554F;
+  --color-edge: #77716A;
+  --color-rule: #C9C6BF;
+  /* brand red: signal only */
+  --color-accent: #C41E2C;
+  --color-accent-press: #A1151F;
+  --color-accent-ink: #FAF9F6;
+  --color-on-accent: var(--color-accent-ink);
+  /* oil: fluids, footer */
+  --color-oil: #1F1915;
+  --color-oil-2: #2C251F;
+  --color-on-oil: #EFEAE2;
+  --color-on-oil-muted: #B0A79B;
+  --color-honey: #E2AA3C;
+  --color-honey-ink: #80540A;
+  --color-focus: var(--color-accent);
+
+  --font-display: "Commissioner", system-ui, sans-serif;
+  --font-body: "Commissioner", system-ui, sans-serif;
+  --font-mono: "Martian Mono", ui-monospace, monospace;
+  --display-axes: "slnt" -10, "FLAR" 60;
+  --upright-axes: "slnt" 0, "FLAR" 60;
+  --body-axes: "slnt" 0, "FLAR" 0;
+
+  /* type scale 390 → 1440 */
+  --fs-h1: clamp(2.375rem, 1.4rem + 4vw, 5rem);
+  --fs-h2: clamp(2rem, 1.629rem + 1.524vw, 3rem);
+  --fs-h3: clamp(1.375rem, 1.236rem + 0.571vw, 1.75rem);
+  --fs-lead: clamp(1.1875rem, 1.141rem + 0.19vw, 1.3125rem);
+  --fs-body: 1.0625rem;
+  --fs-small: 0.9375rem;
+  --fs-code: clamp(1.125rem, 0.986rem + 0.571vw, 1.5rem);
+  --fs-phone: clamp(1.0625rem, 0.993rem + 0.286vw, 1.25rem);
+
+  /* spacing 4/8 scale */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px;
+  --s-6: 40px; --s-7: 64px; --s-8: 96px; --s-9: 144px;
+  --block: clamp(64px, 2.5rem + 6vw, 144px);
+  --block-tight: clamp(40px, 1.5rem + 4vw, 96px);
+
+  --space: clamp(16px, 4vw, 64px);
+  --gap: clamp(16px, 1rem + 0.8vw, 24px);
+  --container: 1392px;
+  --header-h: 56px;
+  --btn-h: 52px;
+  --radius: 2px;
+  --seam-angle: -12deg;
+
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 600ms;
+  --dur-reveal: 420ms;
+  --dur-ui: 220ms;
+  --dur-fast: 120ms;
+}
+@media (min-width: 768px) {
+  :root { --header-h: 72px; --btn-h: 56px; }
+}

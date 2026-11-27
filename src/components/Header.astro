@@ -1,0 +1,167 @@
+---
+import Icon from "./Icon.astro";
+import Logo from "./Logo.astro";
+import { nav, phones, primaryPhone, hoursShort } from "../data/site";
+---
+<header class="hdr">
+  <div class="container hdr__in">
+    <a class="hdr__logo" href="#top"><Logo height={48} /></a>
+    <nav class="hdr__nav" aria-label="Головне меню" data-rec="R-003">
+      <ul>
+        {nav.map((n) => <li><a href={n.href} data-nav>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="hdr__contact">
+      <p class="hdr__phones">
+        {phones.map((p, i) => <>{i > 0 && <span class="hdr__sep" aria-hidden="true"> · </span>}<a class="mono" href={p.href}>{p.label}</a></>)}
+      </p>
+      <p class="hdr__hours">{hoursShort}</p>
+    </div>
+    <a class="hdr__call" href={primaryPhone.href} aria-label={`Подзвонити: ${primaryPhone.label}`}>
+      <Icon name="phone" />
+      <span class="mono hdr__call-num" aria-hidden="true">{primaryPhone.label}</span>
+    </a>
+    <button class="hdr__menu" type="button" aria-expanded="false" aria-controls="site-menu" hidden>
+      <Icon name="menu" />
+      <span>Меню</span>
+    </button>
+  </div>
+
+  <div id="site-menu" class="menu" role="dialog" aria-modal="true" aria-label="Меню" data-rec="R-003" hidden>
+    <div class="menu__bar container">
+      <a class="hdr__logo" href="#top" data-menu-link><Logo height={40} /></a>
+      <button class="menu__close" type="button" data-menu-close>
+        <Icon name="close" />
+        <span>Закрити</span>
+      </button>
+    </div>
+    <div class="container menu__body">
+      <nav aria-label="Меню розділів">
+        <ul class="menu__list">
+          {nav.map((n) => <li><a href={n.href} data-menu-link>{n.label}</a></li>)}
+        </ul>
+      </nav>
+      <div class="menu__contact">
+        {phones.map((p, i) => <>{i > 0 && <span class="visually-hidden">, </span>}<a class="mono menu__phone" href={p.href}>{p.label}</a></>)}
+        <p class="small">{hoursShort}</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+  .hdr {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-rule);
+  }
+  .hdr__in {
+    display: flex;
+    align-items: center;
+    gap: var(--s-5);
+    height: var(--header-h);
+  }
+  .hdr__logo { display: inline-flex; align-items: center; flex: none; margin-inline-end: auto; }
+  .hdr__logo :global(img) { height: 40px; width: auto; }
+  .hdr__nav { display: none; }
+  .hdr__nav ul { display: flex; gap: clamp(var(--s-4), 1.6vw, var(--s-5)); }
+  .hdr__nav a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: var(--fs-small);
+    text-decoration: none;
+    color: var(--color-text);
+    white-space: nowrap;
+  }
+  .hdr__nav a::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 8px;
+    height: 2px;
+    background: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--dur-ui) var(--ease-out);
+  }
+  .hdr__nav a:hover::after, .hdr__nav a.is-active::after { transform: scaleX(1); }
+  .hdr__nav a.is-active { color: var(--color-accent); }
+  .hdr__contact { display: none; text-align: right; }
+  .hdr__phones { display: flex; gap: var(--s-4); justify-content: flex-end; }
+  .hdr__phones a { font-size: var(--fs-small); text-decoration: none; color: var(--color-text); white-space: nowrap; }
+  .hdr__phones a:hover { color: var(--color-accent); }
+  .hdr__sep { color: var(--color-muted); }
+  .hdr__hours { font-size: 0.8125rem; color: var(--color-muted); white-space: nowrap; line-height: 1.4; }
+  .hdr__call, .hdr__menu, .menu__close {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-2);
+    min-height: 44px;
+    min-width: 44px;
+    justify-content: center;
+    padding: 0 var(--s-2);
+    border: 0;
+    background: none;
+    color: var(--color-text);
+    font: inherit;
+    font-size: var(--fs-small);
+    text-decoration: none;
+    cursor: pointer;
+    border-radius: var(--radius);
+  }
+  .hdr__call:hover, .hdr__menu:hover, .menu__close:hover { color: var(--color-accent); }
+  .hdr__call-num { display: none; font-size: var(--fs-small); }
+  .hdr__menu[hidden] { display: none; }
+
+  @media (min-width: 560px) { .hdr__call-num { display: inline; } }
+  @media (min-width: 768px) { .hdr__logo :global(img) { height: 48px; } }
+  @media (min-width: 1200px) {
+    .hdr__nav { display: block; }
+    .hdr__logo { margin-inline-end: 0; }
+    .hdr__nav { margin-inline: auto; }
+    .hdr__contact { display: block; }
+    .hdr__call, .hdr__menu { display: none; }
+  }
+
+  /* full-screen menu (phone and tablet) */
+  .menu {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: var(--color-surface);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .menu[hidden] { display: none; }
+  .menu__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--header-h);
+    border-bottom: 1px solid var(--color-rule);
+  }
+  .menu__body { padding-block: var(--s-6) var(--s-7); display: grid; gap: var(--s-6); }
+  .menu__list { border-top: 1px solid var(--color-rule); }
+  .menu__list a {
+    display: flex;
+    align-items: center;
+    min-height: 60px;
+    border-bottom: 1px solid var(--color-rule);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-style: oblique 10deg;
+    font-variation-settings: var(--display-axes);
+    font-size: var(--fs-h3);
+    text-decoration: none;
+    color: var(--color-text);
+  }
+  .menu__list a:hover { color: var(--color-accent); }
+  .menu__contact { display: grid; gap: var(--s-2); justify-items: start; }
+  .menu__phone { font-size: var(--fs-phone); text-decoration: none; color: var(--color-text); min-height: 44px; display: inline-flex; align-items: center; }
+  .menu__contact p { color: var(--color-muted); }
+  .menu.is-open { animation: menu-in var(--dur-ui) var(--ease-out); }
+  @keyframes menu-in { from { opacity: 0; } to { opacity: 1; } }
+</style>

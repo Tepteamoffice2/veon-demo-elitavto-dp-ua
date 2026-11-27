@@ -1,0 +1,29 @@
+---
+import Icon from "./Icon.astro";
+import { primaryPhone, mailSto } from "../data/site";
+---
+<section id="sto" class="sto on-accent" data-rec="R-011" aria-labelledby="sto-title">
+  <div class="container sto__in">
+    <h2 class="h2" id="sto-title">Постачання для СТО</h2>
+    <div class="sto__body">
+      <p class="lead">Працюємо з СТО на постійних поставках запчастин, масел і техрідин. Умови обговоримо телефоном або листом.</p>
+      <div class="sto__actions">
+        <a class="btn btn--solid" href={primaryPhone.href}><Icon name="phone" />Обговорити постачання</a>
+        <a class="btn btn--line" href={mailSto}><Icon name="mail" />Написати</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .sto { padding-block: var(--block-tight); }
+  .sto__in { display: grid; gap: var(--s-5); }
+  .sto__body { display: grid; gap: var(--s-5); }
+  .sto .lead { max-width: 44ch; }
+  .sto__actions { display: flex; flex-wrap: wrap; gap: var(--s-3); }
+  @media (min-width: 1024px) {
+    .sto__in { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: center; }
+    .sto .h2 { grid-column: 1 / span 5; }
+    .sto__body { grid-column: 7 / span 6; }
+  }
+</style>

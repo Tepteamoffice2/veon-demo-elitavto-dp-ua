@@ -1,0 +1,56 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { FUTURE_NOTE, address, hoursShort } from "../data/site";
+---
+<section id="dostavka" class="dostavka block" data-rec="R-007" aria-labelledby="dostavka-title">
+  <div class="container">
+    <h2 class="h2" id="dostavka-title">Коли деталь буде у вас</h2>
+    <ol class="dostavka__cols">
+      <li>
+        <h3 class="dostavka__word">Сьогодні</h3>
+        <p>По Дніпру — доставка в день замовлення.</p>
+      </li>
+      <li>
+        <h3 class="dostavka__word">Наступного дня</h3>
+        <p>По Україні — Нова пошта, Делівері, Інтайм.</p>
+      </li>
+      <li>
+        <h3 class="dostavka__word">Самовивіз</h3>
+        <p>{address.city}, {address.street}. <span class="mono dostavka__hours">{hoursShort}</span></p>
+      </li>
+    </ol>
+    <div class="dostavka__foot">
+      <p>Умови оплати й доставки уточнить менеджер під час дзвінка.</p>
+      <FutureLink note={FUTURE_NOTE}>Доставка і оплата</FutureLink>
+    </div>
+  </div>
+</section>
+
+<style>
+  .dostavka .h2 { margin-bottom: var(--s-6); }
+  .dostavka__cols { display: grid; gap: var(--s-5); }
+  .dostavka__cols li { display: grid; gap: var(--s-2); align-content: start; padding-top: var(--s-4); border-top: 1px solid var(--color-rule); }
+  .dostavka__word {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-variation-settings: var(--upright-axes);
+    font-size: clamp(1.75rem, 1.4rem + 1.5vw, 2.75rem);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+  }
+  .dostavka__cols p { max-width: 32ch; color: var(--color-muted); }
+  .dostavka__hours { display: block; margin-top: var(--s-1); font-size: var(--fs-small); color: var(--color-text); }
+  .dostavka__foot {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-2) var(--s-5);
+    margin-top: var(--s-6);
+    font-size: var(--fs-small);
+    color: var(--color-muted);
+  }
+  .dostavka__foot :global(.future-link) { color: var(--color-text); min-height: 32px; }
+
+  @media (min-width: 900px) {
+    .dostavka__cols { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+    .dostavka__cols li { border-top: 0; border-left: 1px solid var(--color-rule); padding: var(--s-2) var(--s-5) var(--s-2); }
+    .dostavka__cols li:first-child { border-left: 0; padding-left: 0; }
+  }
+</style>

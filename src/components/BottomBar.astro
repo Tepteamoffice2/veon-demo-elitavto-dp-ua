@@ -1,0 +1,27 @@
+---
+import Icon from "./Icon.astro";
+import { primaryPhone } from "../data/site";
+---
+<div class="bbar" data-bottom-bar data-rec="R-005">
+  <a class="btn btn--line" href={primaryPhone.href}><Icon name="phone" />Подзвонити</a>
+  <a class="btn btn--primary" href="#pidbir">Запит за VIN</a>
+</div>
+
+<style>
+  .bbar {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 40;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-2);
+    padding: var(--s-2) var(--space) calc(var(--s-2) + env(safe-area-inset-bottom));
+    background: var(--color-bg);
+    border-top: 1px solid var(--color-rule);
+    transition: transform 160ms var(--ease-out), opacity 160ms var(--ease-out);
+  }
+  .bbar .btn { padding-inline: var(--s-2); }
+  .bbar.is-armed:not(.is-shown) { transform: translateY(110%); opacity: 0; }
+  .bbar.is-shown { transition-duration: var(--dur-ui); }
+  @media (min-width: 768px) { .bbar { display: none; } }
+</style>

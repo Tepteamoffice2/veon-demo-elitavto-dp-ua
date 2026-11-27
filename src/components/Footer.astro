@@ -1,0 +1,56 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Logo from "./Logo.astro";
+import { nav, phones, email, address, hoursShort, FUTURE_NOTE } from "../data/site";
+const future = ["Каталог", "Масла", "Аксесуари", "Доставка і оплата", "Про магазин", "Гарантія та повернення", "Політика конфіденційності"];
+---
+<footer class="ftr on-oil">
+  <div class="container ftr__in">
+    <div class="ftr__brand">
+      <a class="ftr__logo" href="#top"><Logo height={56} loading="lazy" /></a>
+      <p>ElitAvto: запчастини, масла й техрідини для іномарок.</p>
+      <p>{address.city}, вул. {address.street}<br />{hoursShort}</p>
+    </div>
+    <nav class="ftr__nav" aria-label="Розділи сайту">
+      <ul>
+        {nav.map((n) => <li><a class="link" href={n.href}>{n.label}</a></li>)}
+      </ul>
+      <ul>
+        {future.map((f) => <li><FutureLink note={FUTURE_NOTE}>{f}</FutureLink></li>)}
+      </ul>
+    </nav>
+    <div class="ftr__contact">
+      {phones.map((p, i) => <>{i > 0 && <span class="visually-hidden">, </span>}<a class="mono ftr__phone" href={p.href}>{p.label}</a></>)}
+      <a class="link" href={`mailto:${email}`}>{email}</a>
+    </div>
+  </div>
+  <div class="container ftr__base">
+    <p>© {new Date().getFullYear()} ElitAvto, Дніпро</p>
+  </div>
+</footer>
+
+<style>
+  .ftr { padding-block: var(--s-7) var(--s-5); font-size: var(--fs-small); }
+  .ftr__in { display: grid; gap: var(--s-6); align-items: start; }
+  .ftr__brand { display: grid; gap: var(--s-3); justify-items: start; color: var(--color-on-oil-muted); }
+  .ftr__brand p { max-width: 36ch; }
+  .ftr__logo { display: inline-flex; padding: var(--s-2) var(--s-3); background: var(--color-bg); }
+  .ftr__logo :global(img) { height: 48px; width: auto; }
+  .ftr__nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5); }
+  .ftr__nav ul { display: grid; gap: var(--s-1); align-content: start; }
+  .ftr__nav a, .ftr__nav :global(.future-link) { display: inline-flex; min-height: 36px; align-items: center; }
+  .ftr__nav :global(.future-link) { color: var(--color-on-oil-muted); }
+  .ftr__contact { display: grid; gap: var(--s-1); justify-items: start; align-content: start; }
+  .ftr__contact a { min-height: 40px; display: inline-flex; align-items: center; overflow-wrap: anywhere; }
+  .ftr__phone { font-size: var(--fs-phone); color: var(--color-on-oil); text-decoration: none; }
+  .ftr__phone:hover { color: var(--color-honey); }
+  .ftr__base { margin-top: var(--s-6); padding-top: var(--s-4); border-top: 1px solid var(--color-oil-2); color: var(--color-on-oil-muted); }
+
+  @media (min-width: 900px) {
+    .ftr__in { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
+    .ftr__brand { grid-column: 1 / span 4; }
+    .ftr__nav { grid-column: 5 / span 5; }
+    .ftr__contact { grid-column: 10 / span 3; }
+  }
+  @media (max-width: 767px) { .ftr { padding-bottom: calc(var(--s-5) + var(--btn-h) + var(--s-4)); } }
+</style>

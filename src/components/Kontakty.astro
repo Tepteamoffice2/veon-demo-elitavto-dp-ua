@@ -1,0 +1,67 @@
+---
+import Icon from "./Icon.astro";
+import Logo from "./Logo.astro";
+import { address, hours, phones, email, mapUrl } from "../data/site";
+---
+<section id="kontakty" class="kontakty block" aria-labelledby="kontakty-title">
+  <div class="container kontakty__in">
+    <div class="kontakty__main">
+      <h2 class="h2" id="kontakty-title">Магазин на Вартових неба, 26</h2>
+      <p class="lead">{address.city}, вул. {address.street}, {address.entrance}.</p>
+      <a class="btn btn--primary" href={mapUrl} target="_blank" rel="noopener"><Icon name="route" />Прокласти маршрут</a>
+    </div>
+
+    <div class="kontakty__facts">
+      <div class="kontakty__fact">
+        <h3 class="kontakty__label">Години роботи</h3>
+        <dl class="kontakty__hours">
+          {hours.map((h) => (
+            <div><dt>{h.full}</dt><dd class="mono">{h.time}</dd></div>
+          ))}
+        </dl>
+      </div>
+      <div class="kontakty__fact">
+        <h3 class="kontakty__label">Телефони</h3>
+        <ul>
+          {phones.map((p, i) => <li>{i > 0 && <span class="visually-hidden">, </span>}<a class="mono kontakty__phone" href={p.href}>{p.label}</a></li>)}
+        </ul>
+      </div>
+      <div class="kontakty__fact">
+        <h3 class="kontakty__label">Пошта</h3>
+        <a class="link kontakty__mail" href={`mailto:${email}`}>{email}</a>
+      </div>
+    </div>
+
+    <div class="kontakty__sign" aria-hidden="true">
+      <Logo height={120} loading="lazy" />
+    </div>
+  </div>
+</section>
+
+<style>
+  .kontakty { background: var(--color-bg-2); }
+  .kontakty__in { display: grid; gap: var(--s-7); }
+  .kontakty__main { display: grid; gap: var(--s-5); justify-items: start; }
+  .kontakty__main .lead { max-width: 36ch; }
+  .kontakty__facts { display: grid; gap: var(--s-5); }
+  .kontakty__fact { display: grid; gap: var(--s-2); padding-top: var(--s-4); border-top: 1px solid var(--color-rule); }
+  .kontakty__label { font-size: var(--fs-small); font-weight: 800; font-variation-settings: var(--upright-axes); color: var(--color-muted); }
+  .kontakty__hours div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s-1) var(--s-4); }
+  .kontakty__hours dd { font-size: var(--fs-phone); }
+  .kontakty__phone {
+    display: inline-flex; align-items: center; min-height: 44px;
+    font-size: var(--fs-phone); text-decoration: none; color: var(--color-text);
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+  .kontakty__phone:hover { color: var(--color-accent-press); }
+  .kontakty__mail { font-size: var(--fs-body); display: inline-flex; min-height: 44px; align-items: center; overflow-wrap: anywhere; }
+  .kontakty__sign { display: none; }
+  .kontakty__sign :global(img) { width: 100%; max-width: 300px; height: auto; }
+
+  @media (min-width: 1024px) {
+    .kontakty__in { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: start; }
+    .kontakty__main { grid-column: 1 / span 6; }
+    .kontakty__facts { grid-column: 8 / span 5; }
+    .kontakty__sign { display: block; grid-column: 1 / span 4; grid-row: 2; margin-top: calc(-1 * var(--s-5)); opacity: 0.9; }
+  }
+</style>

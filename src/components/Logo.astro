@@ -1,0 +1,11 @@
+---
+// Client logo (cut from the client's own site, not redrawn). Vector is pending from the client.
+import { asset } from "../lib/asset";
+interface Props { height?: number; class?: string; loading?: "eager" | "lazy"; }
+const { height = 48, class: cls, loading = "eager" } = Astro.props;
+const width = Math.round((230 / 77) * height);
+---
+<picture class={cls}>
+  <source srcset={asset("img/elitavto-logo.webp")} type="image/webp" />
+  <img src={asset("img/elitavto-logo.png")} alt="ElitAvto" width={width} height={height} loading={loading} decoding="async" />
+</picture>

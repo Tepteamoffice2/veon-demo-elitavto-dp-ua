@@ -1,0 +1,54 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Pidbir from "../components/Pidbir.astro";
+import Marky from "../components/Marky.astro";
+import Masla from "../components/Masla.astro";
+import Dostavka from "../components/Dostavka.astro";
+import Sto from "../components/Sto.astro";
+import Kontakty from "../components/Kontakty.astro";
+import Footer from "../components/Footer.astro";
+import BottomBar from "../components/BottomBar.astro";
+import { phones, email, address } from "../data/site";
+
+const title = "Запчастини й масла для іномарок у Дніпрі — ElitAvto";
+const description =
+  "Запчастини для іномарок за VIN або номером, масла Motul і оригінальні масла автовиробників. Дніпро, Вартових неба, 26. Доставка в день замовлення.";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "AutoPartsStore",
+  name: "ElitAvto",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: `вул. ${address.street}`,
+    addressLocality: address.city,
+    addressCountry: "UA",
+  },
+  telephone: phones.map((p) => p.href.replace("tel:", "")),
+  email,
+  openingHoursSpecification: [
+    { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "09:00", closes: "18:00" },
+    { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: "09:00", closes: "15:00" },
+  ],
+  areaServed: [{ "@type": "City", name: "Дніпро" }, { "@type": "Country", name: "Україна" }],
+};
+---
+<Base lang="uk" title={title} description={description} htmlRec="R-008,SEO-R008" mainRec="SPD-R06,R-006">
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <Header slot="header" />
+  <Pidbir />
+  <Marky />
+  <Masla />
+  <Dostavka />
+  <Sto />
+  <Kontakty />
+  <Fragment slot="footer">
+    <Footer />
+    <BottomBar />
+  </Fragment>
+</Base>
+
+<script>
+  import "../scripts/site.ts";
+</script>

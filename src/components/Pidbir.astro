@@ -1,0 +1,199 @@
+---
+import Icon from "./Icon.astro";
+import { asset } from "../lib/asset";
+import { email, primaryPhone, oilTypes } from "../data/site";
+---
+<section id="pidbir" class="hero" data-rec="R-001">
+  <div class="hero__oil-bg" aria-hidden="true"></div>
+  <div class="container hero__grid">
+    <div class="hero__main">
+      <h1 class="h1 hero__title" data-rec="R-002,SEO-R003">Запчастини та масла для іномарок у Дніпрі</h1>
+      <p class="lead hero__lead">Підберемо деталь за VIN або номером, масло — за маркою чи допуском.</p>
+
+      <form class="vin" action={`mailto:${email}`} method="get" novalidate data-vin-form>
+        <label class="vin__label" for="vin-code">VIN або номер запчастини</label>
+        <input
+          class="vin__input mono"
+          id="vin-code"
+          name="subject"
+          type="text"
+          inputmode="text"
+          autocomplete="off"
+          autocapitalize="characters"
+          spellcheck="false"
+          maxlength="40"
+          placeholder="наприклад CT637"
+          aria-describedby="vin-hint"
+        />
+        <p class="vin__hint small" id="vin-hint" aria-live="polite">VIN із техпаспорта або номер старої деталі</p>
+        <div class="vin__actions" data-hero-actions>
+          <button class="btn btn--primary" type="submit">Надіслати запит</button>
+          <a class="btn btn--line" href={primaryPhone.href}><Icon name="phone" />Подзвонити</a>
+        </div>
+        <p class="vin__after small" data-vin-after hidden>
+          Відкрили лист у вашій пошті. Не відкрився? Зателефонуйте: <a class="link mono" href={primaryPhone.href}>{primaryPhone.label}</a>
+        </p>
+      </form>
+
+      <p class="hero__delivery small">По Дніпру — в день замовлення, по Україні — наступного дня.</p>
+      <a class="link small hero__brands" href="#marky">Обрати за маркою авто</a>
+    </div>
+
+    <nav class="hero__panel on-oil" aria-labelledby="hero-oil-title" data-rec="R-002,SEO-R003">
+      <p class="hero__panel-title" id="hero-oil-title">Масла й техрідини</p>
+      <ul class="hero__types">
+        {oilTypes.map((t) => <li><a href="#masla">{t}</a></li>)}
+      </ul>
+      <figure class="hero__motul">
+        <div class="hero__well">
+          <picture>
+            <source type="image/webp" srcset={`${asset("img/motul-8100-x-clean-fe-240.webp")} 240w, ${asset("img/motul-8100-x-clean-fe-480.webp")} 480w`} sizes="120px" />
+            <img src={asset("img/motul-8100-x-clean-fe-480.jpg")} alt="Каністра моторного масла Motul 8100 X-clean FE 5W-30" width="120" height="120" decoding="async" />
+          </picture>
+        </div>
+        <figcaption>Motul для авто, мото й човнів</figcaption>
+      </figure>
+    </nav>
+
+    <a class="hero__strip on-oil" href="#masla">
+      <span class="hero__strip-title">Масла й техрідини:</span>
+      <span>Motul, Castrol, оригінальні масла BMW, Toyota</span>
+    </a>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: clip;
+    padding-block: var(--s-6) 0;
+  }
+  .hero__grid { position: relative; display: grid; gap: var(--s-6); }
+  .hero__main { display: grid; gap: var(--s-4); align-content: start; }
+  .hero__lead { color: var(--color-text); text-wrap: balance; }
+
+  .vin { display: grid; gap: var(--s-2); margin-top: var(--s-2); max-width: 640px; }
+  .vin__label { font-size: var(--fs-small); font-weight: 800; font-variation-settings: var(--upright-axes); }
+  .vin__input {
+    width: 100%;
+    min-height: 56px;
+    padding: 0 var(--s-4);
+    font-size: var(--fs-code);
+    text-transform: uppercase;
+    background: var(--color-surface);
+    color: var(--color-text);
+    border: 2px solid var(--color-edge);
+    border-radius: var(--radius);
+    transition: border-color var(--dur-fast) var(--ease-out);
+  }
+  .vin__input::placeholder { color: var(--color-muted); text-transform: none; opacity: 1; font-size: 0.8em; }
+  .vin__input:hover { border-color: var(--color-text); }
+  .vin__input:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; border-color: var(--color-text); }
+  .vin__input.is-typed { border-color: var(--color-text); }
+  .vin__input[aria-invalid="true"] { border-color: var(--color-accent-press); }
+  .vin__hint { color: var(--color-muted); min-height: 1.5em; }
+  .vin__hint.is-error { color: var(--color-accent-press); font-weight: 800; }
+  .vin__hint.is-match { color: var(--color-text); }
+  .vin__actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--s-3); margin-top: var(--s-2); }
+  .vin__actions .btn { padding-inline: var(--s-3); }
+  .vin__after { color: var(--color-text); padding: var(--s-3) var(--s-4); background: var(--color-surface); border: 1px solid var(--color-rule); }
+  .vin__after[hidden] { display: none; }
+
+  .hero__delivery { color: var(--color-muted); max-width: 46ch; }
+  .hero__brands { justify-self: start; min-height: 44px; display: inline-flex; align-items: center; }
+
+  /* oil panel: desktop only */
+  .hero__oil-bg, .hero__panel { display: none; }
+
+  /* phone/tablet: slanted oil strip at the bottom of the first screen */
+  .hero__strip {
+    display: grid;
+    gap: var(--s-1);
+    margin-inline: calc(-1 * var(--space));
+    padding: var(--s-6) var(--space) var(--s-5);
+    clip-path: polygon(0 var(--s-5), 100% 0, 100% 100%, 0 100%);
+    text-decoration: none;
+    font-size: var(--fs-small);
+    line-height: 1.4;
+    animation: strip-in 300ms var(--ease-out) both;
+  }
+  .hero__strip:hover .hero__strip-title { color: var(--color-honey); }
+  .hero__strip:focus-visible { outline-offset: -4px; }
+  .hero__strip-title {
+    font-weight: 800;
+    font-style: oblique 10deg;
+    font-variation-settings: var(--display-axes);
+    font-size: var(--fs-body);
+  }
+  @keyframes strip-in { from { opacity: 0; } to { opacity: 1; } }
+
+  @media (min-width: 768px) {
+    .vin__actions { grid-template-columns: repeat(2, max-content); }
+    .vin__actions .btn { padding-inline: var(--s-5); min-width: 200px; }
+  }
+
+  @media (min-width: 1024px) {
+    .hero {
+      --w: min(100% - 2 * var(--space), var(--container));
+      --seam-x: calc((100% - var(--w)) / 2 + (var(--w) + var(--gap)) * 8 / 12 - var(--s-5));
+      padding-block: var(--s-8) var(--s-8);
+      min-height: min(calc(100svh - var(--header-h) - var(--s-7)), 820px);
+      display: flex;
+      align-items: center;
+    }
+    .hero > .container { width: var(--w); }
+    .hero__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: center; }
+    .hero__main { grid-column: 1 / span 7; max-width: 720px; }
+    .hero__title { max-width: 15ch; }
+    .hero__strip { display: none; }
+    .hero__oil-bg {
+      display: block;
+      position: absolute;
+      top: 0; bottom: 0;
+      left: var(--seam-x);
+      width: 100%;
+      background: var(--color-oil);
+      transform-origin: 0 0;
+      transform: skewX(var(--seam-angle));
+      animation: pour var(--dur) var(--ease-out) both;
+    }
+    .hero__panel {
+      display: grid;
+      gap: var(--s-5);
+      grid-column: 9 / span 4;
+      align-self: start;
+      background: transparent;
+      animation: panel-in 300ms var(--ease-out) 300ms both;
+    }
+    .hero__panel-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-style: oblique 10deg;
+      font-variation-settings: var(--display-axes);
+      font-size: var(--fs-h3);
+      line-height: 1.1;
+      color: var(--color-on-oil);
+    }
+    .hero__types { border-top: 1px solid var(--color-oil-2); }
+    .hero__types a {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      border-bottom: 1px solid var(--color-oil-2);
+      color: var(--color-on-oil);
+      text-decoration: none;
+      font-size: var(--fs-body);
+      transition: color var(--dur-fast) var(--ease-out), transform var(--dur-ui) var(--ease-out);
+    }
+    .hero__types a:hover { color: var(--color-honey); transform: translateX(4px); }
+    .hero__motul { margin: 0; display: flex; align-items: center; gap: var(--s-4); color: var(--color-on-oil-muted); font-size: var(--fs-small); line-height: 1.4; }
+    .hero__motul figcaption { max-width: 28ch; }
+    .hero__well { flex: none; background: var(--color-bg-2); padding: var(--s-2); }
+    .hero__well img { width: 104px; height: 104px; mix-blend-mode: multiply; }
+  }
+  @keyframes panel-in { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes pour {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0 0 0 0); }
+  }
+</style>

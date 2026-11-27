@@ -1,0 +1,127 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { brands, FUTURE_NOTE, primaryPhone } from "../data/site";
+const extras = ["аксесуари", "інструмент", "автоелектроніка", "гаражне обладнання"];
+---
+<section id="marky" class="marky block" data-rec="R-004" aria-labelledby="marky-title">
+  <div class="container">
+    <div class="marky__head">
+      <h2 class="h2" id="marky-title">Оберіть марку — решту підберемо за VIN</h2>
+      <p class="marky__note">Під назвою марки — чи є в магазині її оригінальне масло.</p>
+    </div>
+
+    <ul class="marky__grid">
+      {brands.map((b) => (
+        <li class:list={["brand", { "brand--oil": b.oil }]}>
+          <FutureLink note={FUTURE_NOTE} class="brand__link">
+            <span class="brand__name">{b.name}</span>
+            {b.oil && <span class="brand__oil">{b.oil}</span>}
+          </FutureLink>
+        </li>
+      ))}
+    </ul>
+
+    <div class="marky__more">
+      <p class="marky__links">
+        <FutureLink note={FUTURE_NOTE}>Усі марки</FutureLink>
+        <FutureLink note={FUTURE_NOTE}>Комерційний транспорт</FutureLink>
+      </p>
+      <p class="marky__extras">
+        Також:{" "}
+        {extras.map((e, i) => (
+          <>
+            <FutureLink note={FUTURE_NOTE}>{e}</FutureLink>{i < extras.length - 1 ? ", " : ""}
+          </>
+        ))}
+      </p>
+    </div>
+
+    <div class="marky__call">
+      <p class="lead">Не знайшли свою марку? Підберемо деталь за VIN або номером.</p>
+      <a class="btn btn--line" href={primaryPhone.href}><Icon name="phone" />Подзвонити</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .marky__head { display: grid; gap: var(--s-4); margin-bottom: var(--s-6); }
+  .marky__note { color: var(--color-muted); font-size: var(--fs-small); max-width: 34ch; }
+
+  .marky__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--color-rule);
+    border-left: 1px solid var(--color-rule);
+  }
+  .brand { border-right: 1px solid var(--color-rule); border-bottom: 1px solid var(--color-rule); min-width: 0; }
+  .brand :global(.brand__link) {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: var(--s-1);
+    width: 100%;
+    height: 100%;
+    min-height: 88px;
+    padding: var(--s-4);
+    text-decoration: none;
+    transition: background-color var(--dur-ui) var(--ease-out);
+  }
+  .brand__name {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-variation-settings: var(--upright-axes);
+    font-size: clamp(1.0625rem, 0.9rem + 0.6vw, 1.375rem);
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+  }
+  .brand__oil {
+    color: var(--color-honey-ink);
+    font-size: 0.875rem;
+    line-height: 1.3;
+    transition: transform var(--dur-ui) var(--ease-out);
+  }
+  .brand :global(.brand__link:hover), .brand :global(.brand__link:focus-visible) { background: var(--color-bg-2); }
+  .brand :global(.brand__link:hover) .brand__oil,
+  .brand :global(.brand__link:focus-visible) .brand__oil { transform: translateX(4px); }
+  .brand :global(.brand__link:focus-visible) { outline-offset: -3px; }
+  /* note sits inside the cell; on hover it waits 800 ms, on focus it shows at once */
+  .brand :global(.future-link__note) { left: auto; right: var(--s-2); top: var(--s-2); transform: translate(0, -4px); }
+  .brand :global(.brand__link:hover .future-link__note) { transform: translate(0, 0); transition-delay: 800ms; }
+  .brand :global(.brand__link:focus-visible .future-link__note) { transform: translate(0, 0); transition-delay: 0ms; }
+
+  .marky__more { display: grid; gap: var(--s-3); margin-top: var(--s-5); font-size: var(--fs-small); }
+  .marky__links { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); font-weight: 800; }
+  .marky__links :global(.future-link), .marky__extras :global(.future-link) { min-height: 32px; }
+  .marky__extras { color: var(--color-muted); }
+  .marky__extras :global(.future-link) { color: var(--color-text); }
+
+  .marky__call {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-4) var(--s-5);
+    margin-top: var(--s-6);
+    padding-top: var(--s-5);
+    border-top: 1px solid var(--color-rule);
+  }
+  .marky__call .lead { max-width: 40ch; }
+
+  @media (min-width: 640px) { .marky__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 900px) {
+    .marky__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .brand :global(.brand__link) { min-height: 112px; padding: var(--s-5); }
+    .marky__head { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: end; }
+    .marky__head .h2 { grid-column: 1 / span 8; }
+    .marky__note { grid-column: 9 / span 4; }
+  }
+  @media (hover: none) {
+    .brand :global(.brand__link:hover .future-link__note) { transition-delay: 0ms; }
+    .brand :global(.brand__link:hover) .brand__oil { transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .brand :global(.brand__link:hover) .brand__oil,
+    .brand :global(.brand__link:focus-visible) .brand__oil { transform: none; }
+  }
+</style>
